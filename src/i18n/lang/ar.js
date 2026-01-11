@@ -161,6 +161,12 @@ export const ar = {
     year: "سنة",
     downloadingResume: "تحميل السيرة الذاتية...",
     resumeDownloadInitiated: "بدء عملية تنزيل السيرة الذاتية",
+    mobileSoftwareEngineeringWithOdooSystem: "تطوير حلول الهاتف المحمول باستخدام نظام Odoo",
+    developedMobileSolutionsForHealthcare: "تطوير حلول الهاتف المحمول للاستخدام الصحي",
+    integratedMobileAppsWithOdooERP: "دمج تطبيقات الهاتف المحمول مع نظام إدارة الأعمال Odoo",
+    implementedHealthcareWorkflows: "تنفيذ سير العمل الصحي",
+    maintainedMobileApplicationsForMedicalCenter: " duy trì تطبيقات الهاتف المحمول لمركز الطب",
+    
   },
   hero: {
     availableForOpportunities: "متاح للفرص",

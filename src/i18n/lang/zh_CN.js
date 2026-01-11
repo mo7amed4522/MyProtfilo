@@ -158,6 +158,11 @@ export const zh_CN = {
     year: "年",
     downloadingResume: "下载简历...",
     resumeDownloadInitiated: "简历下载已初始化",
+    mobileSoftwareEngineeringWithOdooSystem: "使用 Odoo 系统进行移动软件工程",
+    developedMobileSolutionsForHealthcare: "为医疗保健开发移动解决方案",
+    integratedMobileAppsWithOdooERP: "将移动应用集成到 Odoo ERP 中",
+    implementedHealthcareWorkflows: "实施医疗保健工作流程",
+    maintainedMobileApplicationsForMedicalCenter: "维护医疗中心的移动应用",
   },
   hero: {
     availableForOpportunities: "可用于机会",

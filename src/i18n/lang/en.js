@@ -161,6 +161,11 @@ export const en = {
     year: "year",
     downloadingResume: "Downloading resume...",
     resumeDownloadInitiated: "Resume download initiated",
+    mobileSoftwareEngineeringWithOdooSystem: "Mobile Software Engineering with Odoo System",
+    developedMobileSolutionsForHealthcare: "Developed mobile solutions for healthcare",
+    integratedMobileAppsWithOdooERP: "Integrated mobile apps with Odoo ERP",
+    implementedHealthcareWorkflows: "Implemented healthcare workflows",
+    maintainedMobileApplicationsForMedicalCenter: "Maintained mobile applications for medical center",
   },
   hero: {
     availableForOpportunities: "Available for opportunities",
