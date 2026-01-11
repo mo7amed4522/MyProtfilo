@@ -440,12 +440,37 @@ const { t, locale } = useI18n();
 const buildExperienceItems = () => [
   {
     id: "1",
+    company: "Noor Al Mamzar Medical Center",
+    companyShort: "Noor Al Mamzar",
+    position: "Mobile Software Engineer",
+    location: t("experience.unitedArabEmirates"),
+    startDate: "2025-12",
+    endDate: undefined,
+    description: [
+      t("experience.mobileSoftwareEngineeringWithOdooSystem"),
+      t("experience.developedMobileSolutionsForHealthcare"),
+      t("experience.integratedMobileAppsWithOdooERP"),
+      t("experience.implementedHealthcareWorkflows"),
+      t("experience.maintainedMobileApplicationsForMedicalCenter"),
+    ],
+    technologies: [
+      "Odoo",
+      "Python",
+      "Mobile Development",
+      "RESTful APIs",
+      "Database Integration",
+      "Healthcare Systems",
+    ],
+    isCurrent: true,
+  },
+  {
+    id: "2",
     company: "Hera Sawda Technologies Co",
     companyShort: "Hera Sawda",
     position: "Back End Developer",
     location: t("experience.unitedArabEmirates"),
     startDate: "2025-08",
-    endDate: undefined,
+    endDate: "2025-12",
     description: [
       t("experience.goMonolithServiceOrientedArchitecture"),
       t("experience.designedRESTfulAPIsWithGin"),
@@ -462,10 +487,11 @@ const buildExperienceItems = () => [
       "Docker",
       "Kubernetes",
     ],
-    isCurrent: true,
+    isCurrent: false,
   },
+  
   {
-    id: "2",
+    id: "3",
     company: "DeepMeels",
     companyShort: "DeepMeels",
     position: "Mobile Sotware Engineer",
@@ -496,7 +522,7 @@ const buildExperienceItems = () => [
     isCurrent: false,
   },
   {
-    id: "3",
+    id: "4",
     company: "Boutiqaat",
     companyShort: "Boutiqaat",
     position: "Odoo Developer",
@@ -514,7 +540,7 @@ const buildExperienceItems = () => [
     isCurrent: false,
   },
   {
-    id: "4",
+    id: "5",
     company: "Code Havi",
     companyShort: "Code Havi",
     position: "Flutter Developer",

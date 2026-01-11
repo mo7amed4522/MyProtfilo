@@ -686,7 +686,7 @@ const formData = ref({
 const isSubmitting = ref(false);
 const submitSuccess = ref(false);
 const submitError = ref("");
-const { t, locale } = useI18n();
+const { t } = useI18n();
 // Contact information with inline SVG icons
 const contactInfo = [
   {
