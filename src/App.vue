@@ -10,6 +10,7 @@ import BackgroundSection from "@/components/BackgroundSection.vue";
 import ContactSection from "@/components/ContactSection.vue";
 import SiteFooter from "@/components/SiteFooter.vue";
 import ScrollProgress from "@/components/ScrollProgress.vue";
+import BackgroundBeams from "@/components/BackgroundBeams.vue";
 import { useTheme } from "@/composables/useTheme";
 import { useReveal } from "@/composables/useReveal";
 
@@ -27,11 +28,7 @@ useReveal();
     Skip to content
   </a>
 
-  <div class="ambient-backdrop" aria-hidden="true">
-    <span class="ambient-orb ambient-orb--accent" />
-    <span class="ambient-orb ambient-orb--secondary" />
-    <span class="ambient-orb ambient-orb--low" />
-  </div>
+  <BackgroundBeams />
 
   <div class="grid-veil" aria-hidden="true" />
 

@@ -389,79 +389,28 @@
 /* ------------------------------------------------------------------
    Global backdrop
 ------------------------------------------------------------------ */
-.ambient-backdrop {
+.ambient-beams {
   position: fixed;
   inset: 0;
   z-index: 0;
+  width: 100%;
+  height: 100%;
   overflow: hidden;
   pointer-events: none;
-  isolation: isolate;
+  opacity: 0.76;
 }
 
-.ambient-backdrop::before {
-  content: "";
-  position: absolute;
-  inset: -50%;
-  background: conic-gradient(
-    from 200deg at 50% 50%,
-    transparent 0deg,
-    var(--accent-tint) 76deg,
-    transparent 138deg,
-    color-mix(in srgb, var(--secondary) 7%, transparent) 218deg,
-    transparent 290deg
-  );
-  filter: blur(90px);
-  opacity: 0.5;
-  animation: aurora-turn 52s linear infinite;
+.ambient-beams__base {
+  stroke: var(--accent);
+  stroke-width: 1;
+  opacity: 0.08;
 }
 
-.ambient-backdrop::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image: radial-gradient(circle, var(--accent) 0.7px, transparent 1px);
-  background-position: 0 0;
-  background-size: 88px 88px;
-  opacity: 0.14;
-  animation: particle-drift 64s linear infinite;
-}
-
-.ambient-orb {
-  position: absolute;
-  width: clamp(320px, 52vw, 760px);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  filter: blur(64px);
-  will-change: transform;
-}
-
-.ambient-orb--accent {
-  top: -34%;
-  left: -20%;
-  background: radial-gradient(circle, var(--accent-glow), transparent 68%);
-  opacity: 0.55;
-  animation: ambient-drift-a 30s ease-in-out infinite alternate;
-}
-
-.ambient-orb--secondary {
-  top: 4%;
-  right: -25%;
-  background: radial-gradient(
-    circle,
-    color-mix(in srgb, var(--secondary) 18%, transparent),
-    transparent 68%
-  );
-  opacity: 0.48;
-  animation: ambient-drift-b 36s ease-in-out infinite alternate;
-}
-
-.ambient-orb--low {
-  bottom: -62%;
-  left: 18%;
-  width: clamp(280px, 42vw, 620px);
-  background: radial-gradient(circle, var(--accent-tint), transparent 68%);
-  opacity: 0.52;
-  animation: ambient-drift-c 42s ease-in-out infinite alternate;
+.ambient-beams__trail {
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 5px var(--accent-glow));
+  opacity: 0.72;
 }
 
 .grid-veil {
@@ -1384,26 +1333,6 @@
   0%, 100% { opacity: 0.08; }
   50% { opacity: 0.2; }
 }
-@keyframes aurora-turn {
-  from { transform: rotate(0deg) scale(1); }
-  to { transform: rotate(360deg) scale(1.08); }
-}
-@keyframes particle-drift {
-  from { transform: translate3d(0, 0, 0); }
-  to { transform: translate3d(44px, 88px, 0); }
-}
-@keyframes ambient-drift-a {
-  from { transform: translate3d(0, 0, 0) scale(0.92); }
-  to { transform: translate3d(12%, 16%, 0) scale(1.08); }
-}
-@keyframes ambient-drift-b {
-  from { transform: translate3d(0, 0, 0) scale(1.04); }
-  to { transform: translate3d(-14%, 12%, 0) scale(0.9); }
-}
-@keyframes ambient-drift-c {
-  from { transform: translate3d(0, 0, 0) scale(0.94); }
-  to { transform: translate3d(10%, -12%, 0) scale(1.1); }
-}
 @keyframes status-pulse {
   0%, 100% { box-shadow: 0 0 0 3px color-mix(in srgb, var(--success) 10%, transparent); }
   50% { box-shadow: 0 0 0 6px color-mix(in srgb, var(--success) 4%, transparent); }
@@ -1597,12 +1526,7 @@ html.is-theme-switching *::after {
   .portrait-card {
     transform: none !important;
   }
-  .ambient-backdrop::before,
-  .ambient-backdrop::after,
-  .ambient-orb {
-    animation: none !important;
-  }
-  .ambient-orb {
-    transform: none;
+  .ambient-beams__trail {
+    display: none;
   }
 }
