@@ -47,7 +47,7 @@ export const profile = {
 export const metrics = [
   { value: "6", label: "Years engineering" },
   { value: "7", label: "Production servers" },
-  { value: "4", label: "Apps on both stores" },
+  { value: "4", label: "Apps in the stores" },
   { value: "5", label: "Companies shipped with" },
 ];
 
@@ -292,8 +292,8 @@ export const languages = [
 ];
 
 export const shippedApps = [
-  { name: "NMMC", platform: "Google Play · App Store" },
-  { name: "NMMC HR", platform: "Google Play · App Store" },
-  { name: "NMMC Doctors", platform: "Google Play · App Store" },
-  { name: "Noor Al Mamzar", platform: "App Store" },
+  { name: "NMMC" },
+  { name: "NMMC HR" },
+  { name: "NMMC Doctors" },
+  { name: "Noor Al Mamzar" },
 ];

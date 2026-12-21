@@ -156,21 +156,25 @@ function scrollTo(id: string) {
           </div>
 
           <div class="rounded-[14px] border border-dashed border-line p-6">
-            <span class="font-mono text-[10px] uppercase tracking-[0.16em] text-muted">
-              Live on the stores
-            </span>
-            <ul class="mt-4 space-y-0">
-              <li
-                v-for="app in shippedApps"
-                :key="app.name"
-                class="flex items-baseline justify-between gap-4 border-t border-line py-2.5 first:border-t-0 first:pt-0"
-              >
-                <span class="text-[13.5px]">{{ app.name }}</span>
-                <span class="font-mono text-[10px] uppercase tracking-[0.06em] text-muted">
-                  {{ app.platform }}
-                </span>
-              </li>
-            </ul>
+            <div class="flex items-baseline justify-between gap-4">
+              <span class="font-mono text-[10px] uppercase tracking-[0.16em] text-muted">
+                Shipped &amp; maintained
+              </span>
+              <span class="font-mono text-[10px] text-muted">iOS · Android</span>
+            </div>
+            <p class="mt-3 text-[13.5px] leading-[1.9]">
+              <template v-for="(app, index) in shippedApps" :key="app.name">
+                {{ app.name }}<span
+                  v-if="index < shippedApps.length - 1"
+                  class="mx-1.5 text-[var(--line-strong)]"
+                  aria-hidden="true"
+                  >·</span
+                >
+              </template>
+            </p>
+            <p class="mt-2 text-[12px] leading-[1.6] text-muted">
+              Flutter apps for the group, released on Google Play and the App Store.
+            </p>
           </div>
         </aside>
       </div>
