@@ -1,10 +1,11 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref } from "vue";
 import ThemeToggle from "./ThemeToggle.vue";
-import { profile } from "@/data/portfolio";
+import { portrait, profile } from "@/data/portfolio";
 
 const links = [
   { id: "work", label: "Work" },
+  { id: "visuals", label: "Visuals" },
   { id: "experience", label: "Experience" },
   { id: "stack", label: "Stack" },
   { id: "background", label: "Background" },
@@ -17,7 +18,7 @@ const menuOpen = ref(false);
 let spy: IntersectionObserver | null = null;
 
 function onScroll() {
-  scrolled.value = window.scrollY > 12;
+  scrolled.value = window.scrollY > 16;
 }
 
 function close() {
@@ -36,8 +37,7 @@ function toggleMenu() {
 
 function go(id: string) {
   close();
-  const el = document.getElementById(id);
-  el?.scrollIntoView({ behavior: "smooth", block: "start" });
+  document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
 function onKeydown(event: KeyboardEvent) {
@@ -59,8 +59,8 @@ onMounted(() => {
   );
 
   ["top", ...links.map((link) => link.id)].forEach((id) => {
-    const el = document.getElementById(id);
-    if (el) spy?.observe(el);
+    const element = document.getElementById(id);
+    if (element) spy?.observe(element);
   });
 });
 
@@ -73,36 +73,31 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <header
-    class="fixed inset-x-0 top-0 z-50 transition-colors duration-300"
-    :class="
-      scrolled
-        ? 'header-bar border-b border-line'
-        : 'border-b border-transparent'
-    "
-  >
-    <div class="page flex h-[68px] items-center justify-between gap-6">
+  <header class="site-header" :class="{ 'is-scrolled': scrolled }">
+    <div class="header-shell">
       <a
         href="#top"
-        class="group flex items-center gap-3"
+        class="header-brand"
         aria-label="Khaled Mohamed — home"
         @click.prevent="go('top')"
       >
-        <span
-          class="grid h-9 w-9 place-items-center rounded-full border border-line font-serif text-[15px] leading-none text-ink transition-colors duration-300 group-hover:border-accent group-hover:text-accent"
+        <img
+          :src="portrait.src"
+          alt=""
+          width="72"
+          height="72"
+          class="header-avatar"
           aria-hidden="true"
-        >
-          km
-        </span>
-        <span class="hidden text-[13px] font-medium tracking-tight sm:block">
+        />
+        <span class="hidden text-[12px] font-semibold tracking-[-0.02em] sm:block">
           Khaled Mohamed
-          <span class="block font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
-            Senior Software Engineer
+          <span class="mt-0.5 block font-mono text-[8px] font-normal uppercase tracking-[0.13em] text-muted">
+            Software Engineer · Dubai
           </span>
         </span>
       </a>
 
-      <nav class="hidden items-center gap-8 md:flex" aria-label="Sections">
+      <nav class="hidden items-center gap-0.5 lg:flex" aria-label="Sections">
         <a
           v-for="link in links"
           :key="link.id"
@@ -116,32 +111,31 @@ onBeforeUnmount(() => {
         </a>
       </nav>
 
-      <div class="flex items-center gap-2">
+      <div class="flex flex-none items-center gap-2">
         <ThemeToggle />
         <a
-          :href="profile.cv"
-          download
-          class="hidden h-9 items-center gap-2 rounded-full bg-ink px-4 text-[12px] font-medium text-[var(--bg)] transition-colors duration-200 hover:bg-accent hover:text-white sm:inline-flex"
+          href="#contact"
+          class="btn btn-primary !hidden !h-10 !rounded-[10px] !px-4 !text-[11px] sm:!inline-flex"
+          @click.prevent="go('contact')"
         >
-          Résumé
+          Let’s talk
           <svg
-            class="h-3.5 w-3.5"
+            class="h-3 w-3"
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
-            stroke-width="1.8"
+            stroke-width="1.9"
             stroke-linecap="round"
             stroke-linejoin="round"
             aria-hidden="true"
           >
-            <path d="M12 3v12m0 0 4-4m-4 4-4-4" />
-            <path d="M4 19h16" />
+            <path d="M7 17 17 7M9 7h8v8" />
           </svg>
         </a>
 
         <button
           type="button"
-          class="grid h-9 w-9 place-items-center rounded-full border border-line text-ink md:hidden"
+          class="grid h-10 w-10 place-items-center rounded-[10px] border border-line text-ink lg:hidden"
           :aria-expanded="menuOpen"
           aria-controls="mobile-menu"
           :aria-label="menuOpen ? 'Close menu' : 'Open menu'"
@@ -181,27 +175,19 @@ onBeforeUnmount(() => {
       leave-active-class="transition duration-150 ease-in"
       leave-to-class="opacity-0 -translate-y-2"
     >
-      <div
-        v-if="menuOpen"
-        id="mobile-menu"
-        class="header-sheet border-t border-line md:hidden"
-      >
-        <nav class="page flex flex-col py-4" aria-label="Sections">
+      <div v-if="menuOpen" id="mobile-menu" class="header-sheet lg:hidden">
+        <nav class="flex flex-col p-3" aria-label="Sections">
           <a
-            v-for="link in links"
+            v-for="(link, index) in links"
             :key="link.id"
             :href="`#${link.id}`"
-            class="flex items-center justify-between border-b border-line py-3.5 text-[15px]"
+            class="flex items-center justify-between rounded-[10px] px-3 py-3.5 text-[14px] font-medium transition-colors hover:bg-surface-2"
             @click.prevent="go(link.id)"
           >
             {{ link.label }}
-            <span class="font-mono text-[10px] text-muted">0{{ links.indexOf(link) + 1 }}</span>
+            <span class="font-mono text-[9px] text-muted">0{{ index + 1 }}</span>
           </a>
-          <a
-            :href="profile.cv"
-            download
-            class="mt-5 inline-flex h-11 items-center justify-center gap-2 rounded-full bg-ink text-[13px] font-medium text-[var(--bg)]"
-          >
+          <a :href="profile.cv" download class="btn btn-ghost mt-3 w-full">
             Download résumé
           </a>
         </nav>

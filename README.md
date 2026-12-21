@@ -29,15 +29,31 @@ metrics, roles, projects, stack, education and languages. Components only
 render that data, so updating a role or a project URL never means touching
 markup.
 
+The portrait and the four banners live in `src/assets/` and are imported
+through the data file, so Vite hashes them and respects `BASE_URL` on Pages.
+Replace `photo.jpeg` with the same portrait and the hero and header avatar
+update together; drop in `banner_1…4.jpeg` to change the carousel.
+
 The downloadable résumé is [`public/khaled-mohamed-cv.pdf`](public/khaled-mohamed-cv.pdf) —
 replace that file to update the "Download CV" buttons.
 
 ## Design notes
 
-- Warm paper background in light mode, near-black in dark mode, one accent
-  colour; theme follows the OS until the visitor toggles it.
+- Paper background in light mode, near-black in dark mode, one accent colour
+  with a matching `--accent-contrast` for text sitting on the accent; theme
+  follows the OS until the visitor toggles it, then persists in
+  `localStorage` and cross-fades instead of snapping.
+- Every colour comes from CSS tokens (`--bg`, `--surface`, `--ink`, `--muted`,
+  `--line`, `--accent`). Muted text and the accent are kept at or above WCAG
+  AA in both themes.
 - Inter for UI, Instrument Serif for accents, JetBrains Mono for metadata.
-- Sections reveal once on scroll; `prefers-reduced-motion` is respected.
+- Motion: a one-per-session welcome curtain that types itself out, letter-by-
+  letter headline, a typewriter role line, a drifting aurora behind the hero,
+  an orbiting portrait frame, a reading-progress hairline and an autoplaying
+  banner carousel.
+- Sections reveal once on scroll. Every animation above is disabled or
+  reduced under `prefers-reduced-motion`, and the carousel has a pause
+  control so it never fights the visitor.
 - Content is derived from `kh_cv.pdf`; no invented employers, dates or metrics.
 
 ## Deployment

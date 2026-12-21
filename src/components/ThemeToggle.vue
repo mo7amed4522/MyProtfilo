@@ -7,14 +7,14 @@ const { isDark, toggle } = useTheme();
 <template>
   <button
     type="button"
-    class="grid h-9 w-9 place-items-center rounded-full border border-line text-muted transition-colors duration-200 hover:border-ink/40 hover:text-ink"
+    class="group grid h-10 w-10 place-items-center rounded-[10px] border border-line text-muted transition-colors duration-200 hover:border-accent hover:bg-[var(--accent-tint)] hover:text-accent"
     :aria-label="isDark ? 'Switch to light theme' : 'Switch to dark theme'"
     :title="isDark ? 'Light mode' : 'Dark mode'"
     @click="toggle"
   >
     <svg
       v-if="isDark"
-      class="h-4 w-4"
+      class="h-4 w-4 transition-transform duration-500 group-hover:rotate-45"
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
@@ -30,7 +30,7 @@ const { isDark, toggle } = useTheme();
     </svg>
     <svg
       v-else
-      class="h-4 w-4"
+      class="h-4 w-4 transition-transform duration-500 group-hover:-rotate-12"
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"

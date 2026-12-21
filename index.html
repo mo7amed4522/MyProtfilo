@@ -10,8 +10,7 @@
     />
     <meta name="author" content="Khaled Mohamed" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#0a0b0d" media="(prefers-color-scheme: dark)" />
-    <meta name="theme-color" content="#faf9f6" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#f4f6fa" />
     <link rel="canonical" href="https://mo7amed4522.github.io/MyProtfilo/" />
 
     <meta property="og:type" content="website" />
@@ -38,7 +37,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
 
@@ -52,6 +51,8 @@
             (!stored &&
               window.matchMedia("(prefers-color-scheme: dark)").matches);
           document.documentElement.classList.toggle("dark", dark);
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute("content", dark ? "#070a0f" : "#f4f6fa");
         } catch (e) {}
       })();
     </script>

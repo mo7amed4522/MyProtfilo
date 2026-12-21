@@ -3,6 +3,12 @@
  * Content is taken from khaled-mohamed-cv.pdf (December 2026).
  */
 
+import portraitImage from "@/assets/photo.jpeg";
+import bannerOne from "@/assets/banner_1.jpeg";
+import bannerTwo from "@/assets/banner_2.jpeg";
+import bannerThree from "@/assets/banner_3.jpeg";
+import bannerFour from "@/assets/banner_4.jpeg";
+
 export interface Role {
   company: string;
   role: string;
@@ -296,4 +302,44 @@ export const shippedApps = [
   { name: "NMMC HR" },
   { name: "NMMC Doctors" },
   { name: "Noor Al Mamzar" },
+];
+
+/* ------------------------------------------------------------------
+   Imagery
+   Bundled through Vite so the hashed URL respects BASE_URL on Pages.
+------------------------------------------------------------------ */
+export const portrait = {
+  src: portraitImage,
+  alt: "Khaled Mohamed, senior software engineer based in Dubai.",
+  width: 896,
+  height: 1184,
+};
+
+export interface Banner {
+  src: string;
+  alt: string;
+  label: string;
+}
+
+export const banners: Banner[] = [
+  {
+    src: bannerOne,
+    alt: "Blue profile banner with a portrait on the right.",
+    label: "Banner 01",
+  },
+  {
+    src: bannerTwo,
+    alt: "Pale-blue profile banner with a portrait.",
+    label: "Banner 02",
+  },
+  {
+    src: bannerThree,
+    alt: "Deep navy profile banner with a portrait.",
+    label: "Banner 03",
+  },
+  {
+    src: bannerFour,
+    alt: "Dark blue profile banner with a portrait.",
+    label: "Banner 04",
+  },
 ];
