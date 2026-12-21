@@ -1,49 +1,50 @@
-# Vue 3 Portfolio with Element Plus
+# Khaled Mohamed — Portfolio
 
-This is a Vue 3 portfolio implementation that mirrors the design and functionality of the Next.js portfolio.
+Personal site for **Khaled Mohamed**, Senior Software Engineer in Dubai.
+Backend (Go, Node.js), mobile (Flutter) and ERP (Odoo) work, presented as a
+single static page.
 
-## Features
-- Vue 3 with Composition API
-- Element Plus for UI components
-- Responsive design
-- Dark/light mode toggle
-- Smooth animations
-- Project showcase with filtering
-- Skills visualization
-- Experience timeline
-- Contact form with validation
-- GitHub integration
+**Live:** https://mo7amed4522.github.io/MyProtfilo/
 
-## Project Structure
-```
-src/
-├── assets/           # Static assets
-├── components/       # Reusable components
-│   ├── layout/       # Layout components (Header, Footer)
-│   ├── sections/     # Page sections (Hero, Projects, etc.)
-│   └── ui/           # UI components (Button, Card, etc.)
-├── composables/      # Vue composables (useTheme, useGitHub)
-├── views/            # Page views
-├── router/           # Vue Router configuration
-├── stores/           # Pinia stores
-├── utils/            # Utility functions
-├── constants/        # Application constants
-└── App.vue           # Root component
-```
+## Stack
 
-## Getting Started
+- Vue 3 + TypeScript, built with Vite
+- Tailwind CSS with a small design-token layer for the editorial theme
+- No UI framework, no runtime analytics, no backend
+- Deployed to GitHub Pages through GitHub Actions
 
-1. Install dependencies:
+## Development
+
 ```bash
 npm install
+npm run dev        # http://localhost:5173
+npm run build      # type-check + production build into dist/
+npm run preview    # serve the production build
 ```
 
-2. Run development server:
-```bash
-npm run dev
-```
+## Editing content
 
-3. Build for production:
-```bash
-npm run build
-```
+All copy lives in [`src/data/portfolio.ts`](src/data/portfolio.ts): profile,
+metrics, roles, projects, stack, education and languages. Components only
+render that data, so updating a role or a project URL never means touching
+markup.
+
+The downloadable résumé is [`public/khaled-mohamed-cv.pdf`](public/khaled-mohamed-cv.pdf) —
+replace that file to update the "Download CV" buttons.
+
+## Design notes
+
+- Warm paper background in light mode, near-black in dark mode, one accent
+  colour; theme follows the OS until the visitor toggles it.
+- Inter for UI, Instrument Serif for accents, JetBrains Mono for metadata.
+- Sections reveal once on scroll; `prefers-reduced-motion` is respected.
+- Content is derived from `kh_cv.pdf`; no invented employers, dates or metrics.
+
+## Deployment
+
+Pushes to `main` trigger `.github/workflows/deploy.yml`. The workflow builds
+with `BASE_URL=/<repo-name>/` so asset paths resolve on GitHub Pages, then
+publishes `dist/` as the Pages artifact. Pages is configured to use
+"GitHub Actions" as its source.
+
+For any other static host, run `npm run build` and upload `dist/`.

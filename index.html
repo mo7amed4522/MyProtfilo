@@ -1,12 +1,99 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8">
-    <link rel="icon" href="/favicon.ico">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Khaled Mohamed - Backend & Mobile Engineer</title>
-    <meta name="description" content="Experienced Backend & Mobile Engineer specializing in Go, Flutter, and cloud technologies. 3+ years building scalable solutions with microservices architecture and cross-platform mobile applications.">
-    <meta name="keywords" content="Go developer, Flutter developer, Backend engineer, Mobile developer, AWS, Docker">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Khaled Mohamed — Senior Software Engineer</title>
+    <meta
+      name="description"
+      content="Khaled Mohamed is a senior software engineer in Dubai building enterprise backend systems in Go and Node.js, Flutter apps for iOS and Android, and Odoo ERP integrations."
+    />
+    <meta name="author" content="Khaled Mohamed" />
+    <meta name="theme-color" content="#0a0b0d" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#faf9f6" media="(prefers-color-scheme: light)" />
+    <link rel="canonical" href="https://mo7amed4522.github.io/MyProtfilo/" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Khaled Mohamed — Senior Software Engineer" />
+    <meta
+      property="og:description"
+      content="Backend systems in Go and Node.js, Flutter products on both app stores, and Odoo ERP integrations. Based in Dubai."
+    />
+    <meta property="og:url" content="https://mo7amed4522.github.io/MyProtfilo/" />
+    <meta property="og:image" content="./og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Khaled Mohamed — Senior Software Engineer" />
+    <meta
+      name="twitter:description"
+      content="Backend systems, mobile products, ERP integrations. Based in Dubai."
+    />
+    <meta name="twitter:image" content="./og-image.png" />
+
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+
+    <script>
+      // Resolve the theme before first paint to avoid a flash of the wrong palette.
+      (function () {
+        try {
+          var stored = localStorage.getItem("kh-theme");
+          var dark =
+            stored === "dark" ||
+            (!stored &&
+              window.matchMedia("(prefers-color-scheme: dark)").matches);
+          document.documentElement.classList.toggle("dark", dark);
+        } catch (e) {}
+      })();
+    </script>
+    <noscript>
+      <style>
+        [data-reveal] {
+          opacity: 1 !important;
+          transform: none !important;
+        }
+      </style>
+    </noscript>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Khaled Mohamed",
+        "jobTitle": "Senior Software Engineer",
+        "email": "mailto:eng.khaled4522@gmail.com",
+        "telephone": "+971-54-452-3695",
+        "url": "https://mo7amed4522.github.io/MyProtfilo/",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Dubai",
+          "addressCountry": "AE"
+        },
+        "worksFor": {
+          "@type": "Organization",
+          "name": "Noor Al Mamzar Medical Center L.L.C"
+        },
+        "sameAs": [
+          "https://github.com/mo7amed4522",
+          "https://www.linkedin.com/in/mo7amed4522"
+        ],
+        "knowsAbout": [
+          "Go",
+          "Node.js",
+          "Flutter",
+          "Odoo",
+          "PostgreSQL",
+          "AWS",
+          "Kubernetes"
+        ]
+      }
+    </script>
   </head>
   <body>
     <div id="app"></div>
