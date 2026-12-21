@@ -7,7 +7,7 @@ function toTop() {
 </script>
 
 <template>
-  <footer class="border-t border-line">
+  <footer class="relative z-10 border-t border-line">
     <div
       class="page flex flex-col items-start justify-between gap-4 py-8 sm:flex-row sm:items-center"
     >

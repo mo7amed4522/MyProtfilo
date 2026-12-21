@@ -334,7 +334,7 @@
     linear-gradient(to right, var(--line) 1px, transparent 1px),
     linear-gradient(to bottom, var(--line) 1px, transparent 1px);
   background-size: 96px 96px;
-  opacity: 0.4;
+  opacity: 0.32;
   mask-image: radial-gradient(ellipse 90% 55% at 50% 0%, black 10%, transparent 75%);
   -webkit-mask-image: radial-gradient(ellipse 90% 55% at 50% 0%, black 10%, transparent 75%);
 }
