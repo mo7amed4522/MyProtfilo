@@ -48,9 +48,9 @@ replace that file to update the "Download CV" buttons.
   AA in both themes.
 - Inter for UI, Instrument Serif for accents, JetBrains Mono for metadata.
 - Motion: a one-per-session welcome curtain that types itself out, letter-by-
-  letter headline, a typewriter role line, a drifting aurora behind the hero,
-  an orbiting portrait frame, a reading-progress hairline and an autoplaying
-  banner carousel.
+  letter headline, a typewriter role line, a site-wide animated aurora with
+  drifting color fields and subtle particles, an orbiting portrait frame, a
+  reading-progress hairline and an autoplaying banner carousel.
 - Sections reveal once on scroll. Every animation above is disabled or
   reduced under `prefers-reduced-motion`, and the carousel has a pause
   control so it never fights the visitor.

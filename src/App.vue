@@ -27,6 +27,12 @@ useReveal();
     Skip to content
   </a>
 
+  <div class="ambient-backdrop" aria-hidden="true">
+    <span class="ambient-orb ambient-orb--accent" />
+    <span class="ambient-orb ambient-orb--secondary" />
+    <span class="ambient-orb ambient-orb--low" />
+  </div>
+
   <div class="grid-veil" aria-hidden="true" />
 
   <ScrollProgress />
